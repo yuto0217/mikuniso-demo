@@ -83,18 +83,21 @@ export function HomePage({ lang }: { lang: LangCode }) {
           <Reveal>
             <Heading kicker="WELCOME" title={t.home.introHeading} />
           </Reveal>
-          <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-14">
-            <div className="-mx-5 md:sticky md:top-32 md:col-span-5 md:mx-0 md:self-start">
+          {/* 宿の物語がないときは、写真を横長にして紹介文と上下の中央をそろえる */}
+          <div className={`mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-14 ${stories.length === 0 ? 'md:items-center' : ''}`}>
+            <div
+              className={`-mx-5 md:col-span-5 md:mx-0 ${stories.length > 0 ? 'md:sticky md:top-32 md:self-start' : ''}`}
+            >
               <Reveal>
                 <img
                   src={welcomePhoto}
                   alt=""
                   loading="lazy"
-                  className="aspect-[4/3] w-full rounded-sm object-cover md:aspect-[4/5]"
+                  className={`aspect-[4/3] w-full rounded-sm object-cover ${stories.length > 0 ? 'md:aspect-[4/5]' : ''}`}
                 />
               </Reveal>
             </div>
-            <div className="md:col-span-7 md:pt-4">
+            <div className={`md:col-span-7 ${stories.length > 0 ? 'md:pt-4' : ''}`}>
               <Reveal className="space-y-5 text-sm leading-loose text-muted-foreground md:text-base">
                 {a.concept.body.map((p) => (
                   <p key={p}>{p}</p>
@@ -173,7 +176,10 @@ export function HomePage({ lang }: { lang: LangCode }) {
       {/* 各ページへの入口 */}
       <section className="relative isolate overflow-hidden px-5 py-20 md:py-28">
         <div className="mx-auto max-w-6xl">
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal>
+            <Heading kicker="EXPLORE" title={t.home.cardsHeading} />
+          </Reveal>
+          <ul className="mt-12 grid gap-5 md:mt-16 sm:grid-cols-2 lg:grid-cols-3">
             {cards.map((card, i) => (
               <li key={card.page} className={i % 3 === 1 ? 'lg:translate-y-8' : ''}>
                 <Link
@@ -190,7 +196,6 @@ export function HomePage({ lang }: { lang: LangCode }) {
                   <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/20 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5 text-ink-foreground">
                     <p className="font-serif text-xl">{t.nav[card.page]}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-ink-foreground/85">{t.home.cards[card.page]}</p>
                     <span className="mt-3 inline-flex items-center gap-1 text-xs text-ink-foreground">
                       {t.ui.more}
                       <Icon name="arrowRight" className="size-3.5 transition group-hover:translate-x-1" />

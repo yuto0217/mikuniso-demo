@@ -39,11 +39,14 @@ const statements = [
   // 最初から入れておくプラン（公式サイトの料金表、令和7年10月改定の平日の料金。税別の料金に消費税10%を足した。すでにあれば何もしない。宿の方が変えた内容は上書きしない）
   `INSERT OR IGNORE INTO plans (id, room_type, price, name_ja, name_en, desc_ja, desc_en, sort_order) VALUES
     ('dinner', 'washitsu', 9900, '1泊2食付き', 'Dinner and breakfast',
-      '夕食・朝食付きのプランです。魚沼産こしひかりを宿で精米してお出しします。料金は平日の大人1名の料金です（休前日・年末年始は異なります）。',
-      'Includes dinner and breakfast, with Uonuma Koshihikari rice milled at the inn. The price is per adult on weekdays (it differs on days before holidays and over the New Year).', 10),
+      '夕食・朝食付きのプランです。料金は平日の大人1名の料金です（休前日・年末年始は異なります）。',
+      'Includes dinner and breakfast. The price is per adult on weekdays (it differs on days before holidays and over the New Year).', 10),
     ('breakfast', 'washitsu', 8800, '1泊朝食付き', 'Bed and breakfast',
       '朝食付きのプランです。料金は平日の大人1名の料金です（休前日・年末年始は異なります）。',
       'Includes breakfast. The price is per adult on weekdays (it differs on days before holidays and over the New Year).', 20)`,
+  // 2026-12-05：1泊2食付きの説明からこしひかりの文を外した（お料理のページに書いている）。宿の方が書き換えた説明は変えない
+  `UPDATE plans SET desc_ja = '夕食・朝食付きのプランです。料金は平日の大人1名の料金です（休前日・年末年始は異なります）。' WHERE id = 'dinner' AND desc_ja = '夕食・朝食付きのプランです。魚沼産こしひかりを宿で精米してお出しします。料金は平日の大人1名の料金です（休前日・年末年始は異なります）。'`,
+  `UPDATE plans SET desc_en = 'Includes dinner and breakfast. The price is per adult on weekdays (it differs on days before holidays and over the New Year).' WHERE id = 'dinner' AND desc_en = 'Includes dinner and breakfast, with Uonuma Koshihikari rice milled at the inn. The price is per adult on weekdays (it differs on days before holidays and over the New Year).'`,
 
   // お知らせ（写真は下の images テーブルに保存し、image_key にそのキーを入れる）
   `CREATE TABLE IF NOT EXISTS news (

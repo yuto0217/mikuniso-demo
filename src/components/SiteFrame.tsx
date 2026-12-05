@@ -141,7 +141,7 @@ export function PageHeader({
       <div className="on-dark mx-auto w-full max-w-6xl px-5 pt-20 pb-16 text-ink-foreground md:pb-24">
         <p className="kicker">{kicker}</p>
         <h1 className="mt-3 font-serif text-3xl leading-snug font-medium tracking-[0.08em] md:text-5xl">{title}</h1>
-        <p className="mt-4 max-w-2xl text-sm leading-loose text-ink-foreground/90 md:text-base">{lead}</p>
+        {lead && <p className="mt-4 max-w-2xl text-sm leading-loose text-ink-foreground/90 md:text-base">{lead}</p>}
       </div>
     </section>
   )

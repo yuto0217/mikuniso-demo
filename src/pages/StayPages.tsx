@@ -147,14 +147,12 @@ export function CuisinePage({ lang }: { lang: LangCode }) {
         <MediaRow image={P.rice} reverse>
           <p className="kicker">RICE</p>
           <h2 className="mt-3 font-serif text-2xl">{c.menu.heading}</h2>
-          <ul className="mt-6 divide-y border-y">
-            {c.menu.items.map((item) => (
-              <li key={item} className="py-3 text-sm md:text-base">
-                {item}
-              </li>
+          <div className="mt-6 space-y-4 text-sm leading-loose md:text-base">
+            {c.menu.body.map((p) => (
+              <p key={p}>{p}</p>
             ))}
-          </ul>
-          <p className="mt-3 text-xs text-muted-foreground">※ {c.menu.note}</p>
+          </div>
+          <p className="mt-4 text-xs text-muted-foreground">※ {c.menu.note}</p>
         </MediaRow>
       </Block>
       <Block kicker="ALLERGY" title={c.allergy.heading} narrow>

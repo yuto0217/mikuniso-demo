@@ -27,14 +27,14 @@ export const en: Content = {
       title: 'Rooms',
       lead: 'All 10 rooms are Japanese-style tatami rooms. Rooms on the slope side look out over Naeba Ski Resort.',
     },
-    cuisine: { title: 'Dining', lead: 'We serve Uonuma Koshihikari rice, milled at the inn each day for that day only.' },
+    cuisine: { title: 'Dining', lead: 'Dinner and breakfast are served in our dining room with a view of the slopes.' },
     facilities: {
       title: 'Facilities',
       lead: 'Our dining room, ski facilities and bath, and the seasonal pleasures of Naeba.',
     },
     plans: {
       title: 'Plans',
-      lead: 'Choose a plan and book it directly.',
+      lead: '',
     },
     access: {
       title: 'Access',
@@ -51,61 +51,18 @@ export const en: Content = {
     more: 'Learn more',
   },
   home: {
-    title: ['Near Naeba Ski Resort,', 'a family-run minshuku.'],
+    title: ['Near Naeba Ski Resort,', 'a family-run minshuku'],
     lead: 'A minshuku on Route 17 in Naeba, Yuzawa, Niigata. In the winter of 2026–2027 we welcome our 63rd year.',
     introHeading: 'A hometown inn where you can feel at ease',
-    cards: {
-      rooms: '10 tatami rooms, from 6 to 12 mats',
-      cuisine: 'Uonuma Koshihikari rice milled at the inn',
-      facilities: 'Dining room, ski facilities, bath and the seasons',
-      sightseeing: 'The gondola, mountain walks and Naeba events',
-      access: 'By car and by train, and parking',
-      guide: 'Check-in, payment and children’s rates',
-    },
+    cardsHeading: 'Discover Mikuniso',
   },
   about: {
     concept: {
       body: [
-        'Naeba Mikuniso is a family-run minshuku near Naeba Ski Resort. We welcome our 63rd year in the winter of 2026–2027.',
-        'From the large windows of our dining room you can see the ski slopes: the night-skiing lights at dinnertime in winter, and winter fireworks over the New Year and on weekends.',
+        'Naeba Mikuniso is a family-run minshuku near Naeba Ski Resort. We carry on the inn built by our late father and mother, and this winter we welcome our 63rd year. From the large windows of our dining room you can see the ski slopes: the night-skiing lights at dinnertime in winter, and winter fireworks over the New Year and on weekends.',
       ],
     },
-    story: {
-      episodes: [
-        {
-          kind: 'origin',
-          label: 'How it began',
-          title: 'Carrying on the inn our parents built',
-          body: [
-            'Naeba Mikuniso was built by our late father and mother. Our family now carries it on, and we have welcomed many guests, skiers above all.',
-          ],
-        },
-        {
-          kind: 'craft',
-          label: 'What we care about',
-          title: 'Koshihikari rice, polished fresh each day',
-          body: [
-            'We buy Uonuma Koshihikari as brown rice directly from farmers and polish only what we need each day with our own rice mill. Refills of freshly cooked rice are free.',
-          ],
-        },
-        {
-          kind: 'land',
-          label: 'This place',
-          title: 'Through Naeba’s seasons',
-          body: [
-            'Skiing and winter fireworks in winter, the Fuji Rock Festival in summer, and autumn leaves from the Dragondola. We welcome our guests through each of Naeba’s seasons.',
-          ],
-        },
-        {
-          kind: 'future',
-          label: 'Looking ahead',
-          title: 'A home away from home',
-          body: [
-            'We hope to be like a second hometown you want to come back to each time you visit Naeba. We hope to welcome you warmly, so that you will want to stay with us again.',
-          ],
-        },
-      ],
-    },
+    story: { episodes: [] },
     local: {
       heading: 'About Naeba',
       lead: 'A mountain area of Yuzawa, near the border of Niigata and Gunma. Skiing in winter, Fuji Rock in summer and autumn leaves in fall.',
@@ -162,7 +119,7 @@ export const en: Content = {
         name: 'Dinner',
         style: 'In the dining room',
         time: '',
-        text: 'Second helpings of Uonuma Koshihikari rice are welcome. When the timing is right, we may serve fish caught by the owner, or crab from a fish market on the Sea of Japan.',
+        text: 'When the timing is right, we may serve fish caught by the owner, or crab from a fish market on the Sea of Japan. On request, we prepare a children’s plate for younger guests.',
       },
       {
         name: 'Breakfast',
@@ -172,13 +129,11 @@ export const en: Content = {
       },
     ],
     menu: {
-      heading: 'Uonuma Koshihikari rice',
-      note: 'Rice is also on sale at the inn.',
-      items: [
-        'We buy top-grade (Special A) Uonuma Koshihikari as brown rice directly from farmers',
-        'We mill only the rice we serve that day, with our own rice mill',
-        'On request, we prepare a children’s plate for younger guests',
+      heading: 'Koshihikari rice, polished fresh each day',
+      body: [
+        'We buy top-grade (Special A) Uonuma Koshihikari as brown rice directly from farmers and polish only what we need each day with our own rice mill. Refills of freshly cooked rice are free.',
       ],
+      note: 'Rice is also on sale at the inn.',
     },
     allergy: {
       heading: 'Food allergies',

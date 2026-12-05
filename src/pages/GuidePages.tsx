@@ -162,8 +162,8 @@ export function SightseeingPage({ lang }: { lang: LangCode }) {
   const s = contents[lang].sightseeing
   return (
     <GuidePage lang={lang} page="sightseeing" kicker="SIGHTSEEING" image={P.autumn}>
-      <Block>
-        <ul className="grid gap-5 sm:grid-cols-2">
+      <Block wide>
+        <ul className="grid gap-5 sm:grid-cols-2 md:gap-6">
           {s.spots.map((spot, i) => (
             <li key={spot.name}>
               <Reveal className="h-full">

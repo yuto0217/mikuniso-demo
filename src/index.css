@@ -141,3 +141,19 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/*
+ * 写真を画面の端まで広げる（PC で写真を大きく見せる）。md: などと組み合わせて使う
+ * max-w-6xl（72rem）の枠の中から、画面の左端（bleed-left）・右端（bleed-right）まで写真を伸ばす。
+ * 枠の外へのはみ出し（スクロールバーの幅の分）は、区切りの overflow-x-clip で切る
+ */
+@utility bleed-left {
+  margin-left: calc(-1 * max(1.25rem, (100vw - 72rem) / 2));
+  width: calc(100% + max(1.25rem, (100vw - 72rem) / 2));
+  max-width: none;
+}
+@utility bleed-right {
+  margin-right: calc(-1 * max(1.25rem, (100vw - 72rem) / 2));
+  width: calc(100% + max(1.25rem, (100vw - 72rem) / 2));
+  max-width: none;
+}

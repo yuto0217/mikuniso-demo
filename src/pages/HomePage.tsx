@@ -77,27 +77,30 @@ export function HomePage({ lang }: { lang: LangCode }) {
       {/* お知らせ（管理画面で更新。1件もなければ出さない）。宿の紹介より先に見せる */}
       <NewsSection lang={lang} />
 
-      {/* WELCOME：宿のコンセプトと宿の物語を1つの区切りに。写真は1枚だけ（広い画面では文章の横に止めておく） */}
-      <section id="about" className="scroll-mt-32 px-5 pt-20 pb-16 md:pt-28 md:pb-24">
+      {/* WELCOME：宿のコンセプトと宿の物語を1つの区切りに。写真は1枚だけ（広い画面では画面の左端まで大きく、文章の横に止めておく） */}
+      <section id="about" className="scroll-mt-32 overflow-x-clip px-5 pt-20 pb-16 md:pt-28 md:pb-24">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <Heading kicker="WELCOME" title={t.home.introHeading} />
           </Reveal>
-          {/* 宿の物語がないときは、写真を横長にして紹介文と上下の中央をそろえる */}
+          {/* 宿の物語がないときは、写真を横幅の 7/12 にして紹介文と上下の中央をそろえる。
+              あるときは横幅の半分で、画面の高さいっぱい近くの写真を物語の横に止めておく */}
           <div className={`mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-14 ${stories.length === 0 ? 'md:items-center' : ''}`}>
             <div
-              className={`-mx-5 md:col-span-5 md:mx-0 ${stories.length > 0 ? 'md:sticky md:top-32 md:self-start' : ''}`}
+              className={`-mx-5 md:mx-0 ${stories.length > 0 ? 'md:sticky md:top-32 md:col-span-6 md:self-start' : 'md:col-span-7'}`}
             >
               <Reveal>
                 <img
                   src={welcomePhoto}
                   alt=""
                   loading="lazy"
-                  className={`aspect-[4/3] w-full rounded-sm object-cover ${stories.length > 0 ? 'md:aspect-[4/5]' : ''}`}
+                  className={`aspect-[4/3] w-full object-cover md:bleed-left ${
+                    stories.length > 0 ? 'md:aspect-auto md:h-[min(calc(100svh-10rem),50rem)]' : 'md:aspect-[5/4]'
+                  }`}
                 />
               </Reveal>
             </div>
-            <div className={`md:col-span-7 ${stories.length > 0 ? 'md:pt-4' : ''}`}>
+            <div className={stories.length > 0 ? 'md:col-span-6 md:pt-4' : 'md:col-span-5'}>
               <Reveal className="space-y-5 text-sm leading-loose text-muted-foreground md:text-base">
                 {a.concept.body.map((p) => (
                   <p key={p}>{p}</p>
@@ -148,22 +151,22 @@ export function HomePage({ lang }: { lang: LangCode }) {
         </div>
       </section>
 
-      {/* 土地の魅力（LOCAL）：WELCOME のすぐ後の別の区切り。縦長の写真に文字を重ねる */}
-      <section id="local" className="scroll-mt-32 px-5 py-20 md:py-28">
-        <div className="mx-auto max-w-6xl">
+      {/* 土地の魅力（LOCAL）：WELCOME のすぐ後の別の区切り。縦長の写真に文字を重ねる（PC では画面の幅いっぱい近くまで） */}
+      <section id="local" className="scroll-mt-32 px-5 py-20 md:px-8 md:py-28">
+        <div className="mx-auto max-w-[96rem]">
           <Reveal>
             <Heading kicker="LOCAL" title={a.local.heading} lead={a.local.lead} />
           </Reveal>
-          <ul className="mt-12 grid gap-5 md:mt-16 md:grid-cols-3">
+          <ul className="mt-12 grid gap-5 md:mt-16 md:grid-cols-3 md:gap-6">
             {a.local.items.map((item, i) => (
               <li key={item.title} className={i === 1 ? 'md:translate-y-10' : ''}>
                 <Reveal>
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-sm shadow-lg">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-sm shadow-lg lg:aspect-[3/4]">
                     <img src={localPhotos[i % 3]} alt="" loading="lazy" className="size-full object-cover" />
                     <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/15 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-6 text-ink-foreground">
-                      <h3 className="font-serif text-xl">{item.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-ink-foreground/85">{item.text}</p>
+                    <div className="absolute inset-x-0 bottom-0 p-6 text-ink-foreground md:p-8">
+                      <h3 className="font-serif text-xl md:text-2xl">{item.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-foreground/85 md:text-base">{item.text}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -173,13 +176,13 @@ export function HomePage({ lang }: { lang: LangCode }) {
         </div>
       </section>
 
-      {/* 各ページへの入口 */}
-      <section className="relative isolate overflow-hidden px-5 py-20 md:py-28">
-        <div className="mx-auto max-w-6xl">
+      {/* 各ページへの入口（PC では画面の幅いっぱい近くまで写真を大きく） */}
+      <section className="relative isolate overflow-hidden px-5 py-20 md:px-8 md:py-28">
+        <div className="mx-auto max-w-[96rem]">
           <Reveal>
             <Heading kicker="EXPLORE" title={t.home.cardsHeading} />
           </Reveal>
-          <ul className="mt-12 grid gap-5 md:mt-16 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 md:gap-6 lg:grid-cols-3">
             {cards.map((card, i) => (
               <li key={card.page} className={i % 3 === 1 ? 'lg:translate-y-8' : ''}>
                 <Link
@@ -194,8 +197,8 @@ export function HomePage({ lang }: { lang: LangCode }) {
                     style={{ objectPosition: card.position ?? 'center' }}
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/20 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-5 text-ink-foreground">
-                    <p className="font-serif text-xl">{t.nav[card.page]}</p>
+                  <div className="absolute inset-x-0 bottom-0 p-5 text-ink-foreground md:p-8">
+                    <p className="font-serif text-xl md:text-2xl">{t.nav[card.page]}</p>
                     <span className="mt-3 inline-flex items-center gap-1 text-xs text-ink-foreground">
                       {t.ui.more}
                       <Icon name="arrowRight" className="size-3.5 transition group-hover:translate-x-1" />

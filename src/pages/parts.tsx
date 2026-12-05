@@ -2,12 +2,16 @@
 import type { ReactNode } from 'react'
 import { Heading, Reveal } from '../components/ui'
 
-/** ページの中のひとまとまり。tone は以前の名残（今はどちらも同じ見た目） */
+/**
+ * ページの中のひとまとまり。tone は以前の名残（今はどちらも同じ見た目）
+ * wide：写真のカードを並べるときに使う。PC では画面の幅いっぱい近くまで広げて、写真を大きく見せる
+ */
 export function Block({
   kicker,
   title,
   lead,
   narrow = false,
+  wide = false,
   children,
 }: {
   kicker?: string
@@ -15,11 +19,12 @@ export function Block({
   lead?: string
   tone?: 'plain' | 'tint'
   narrow?: boolean
+  wide?: boolean
   children: ReactNode
 }) {
   return (
-    <section className={`relative isolate overflow-hidden px-5 py-16 md:py-24`}>
-      <div className={`mx-auto ${narrow ? 'max-w-3xl' : 'max-w-6xl'}`}>
+    <section className={`relative isolate overflow-hidden px-5 py-16 md:py-24 ${wide ? 'md:px-8' : ''}`}>
+      <div className={`mx-auto ${narrow ? 'max-w-3xl' : wide ? 'max-w-[96rem]' : 'max-w-6xl'}`}>
         {kicker && title && (
           <Reveal>
             <Heading kicker={kicker} title={title} lead={lead} />
@@ -69,16 +74,14 @@ export function MediaRow({
 }) {
   return (
     <Reveal>
-      {/* 写真を大きく：スマホでは画面の端まで、広い画面では横幅の 7/12 で、画面の端に寄せる */}
-      <div className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
+      {/* 写真を大きく：スマホでは画面の端まで、広い画面では横幅の 7/12 から画面の端まで伸ばす */}
+      <div className="grid items-center gap-8 md:grid-cols-12 md:gap-12 lg:gap-16">
         <img
           src={image}
           alt=""
           loading="lazy"
-          className={`-mx-5 aspect-[4/3] w-[calc(100%+2.5rem)] max-w-none object-cover shadow-lg md:col-span-7 md:mx-0 md:aspect-[5/4] md:w-full ${
-            reverse
-              ? 'rounded-sm md:order-2 md:-mr-10 md:w-[calc(100%+2.5rem)] lg:-mr-20 lg:w-[calc(100%+5rem)]'
-              : 'rounded-sm md:-ml-10 md:w-[calc(100%+2.5rem)] lg:-ml-20 lg:w-[calc(100%+5rem)]'
+          className={`-mx-5 aspect-[4/3] w-[calc(100%+2.5rem)] max-w-none object-cover md:col-span-7 md:aspect-[5/4] ${
+            reverse ? 'md:order-2 md:ml-0 md:bleed-right' : 'md:mr-0 md:bleed-left'
           }`}
           style={{ objectPosition: position }}
         />

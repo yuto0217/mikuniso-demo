@@ -123,7 +123,7 @@ export function CuisinePage({ lang }: { lang: LangCode }) {
   const c = contents[lang].cuisine
   return (
     <StayPage lang={lang} page="cuisine" kicker="DINING" image={P.dinner}>
-      <Block>
+      <Block wide>
         <div className="grid gap-6 md:grid-cols-2">
           {c.meals.map((meal, i) => (
             <Reveal key={meal.name} className="h-full">
@@ -168,8 +168,8 @@ export function FacilitiesPage({ lang }: { lang: LangCode }) {
   const f = contents[lang].facilities
   return (
     <StayPage lang={lang} page="facilities" kicker="FACILITIES" image={P.dining}>
-      <Block>
-        <ul className="grid gap-5 sm:grid-cols-2">
+      <Block wide>
+        <ul className="grid gap-5 sm:grid-cols-2 md:gap-6">
           {f.items.map((item, i) => (
             <li key={item.name}>
               <Reveal className="h-full">
@@ -189,8 +189,8 @@ export function FacilitiesPage({ lang }: { lang: LangCode }) {
           ))}
         </ul>
       </Block>
-      <Block kicker="SEASONS" title={f.activities.heading} tone="tint">
-        <ul className="grid gap-5 md:grid-cols-3">
+      <Block kicker="SEASONS" title={f.activities.heading} tone="tint" wide>
+        <ul className="grid gap-5 md:grid-cols-3 md:gap-6">
           {f.activities.items.map((item, i) => (
             <li key={item.name}>
               {/* 写真は文章の並び順（冬・夏・秋）に合わせる */}

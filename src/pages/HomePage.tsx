@@ -232,9 +232,9 @@ export function HomePage({ lang }: { lang: LangCode }) {
           <Reveal>
             <Heading kicker="PLANS" title={t.pages.plans.title} lead={t.pages.plans.lead} />
           </Reveal>
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          <ul className="mt-12 flex flex-col gap-5 md:flex-row md:flex-wrap md:justify-center">
             {plans.data?.slice(0, 3).map((plan) => (
-              <li key={plan.id}>
+              <li key={plan.id} className="md:w-[calc((100%-2.5rem)/3)]">
                 <Link
                   to={`${pagePath(lang, 'reserve')}?plan=${encodeURIComponent(plan.id)}`}
                   className="flex h-full flex-col rounded-sm border border-t-2 border-t-primary bg-card p-7 shadow-md transition hover:shadow-lg"

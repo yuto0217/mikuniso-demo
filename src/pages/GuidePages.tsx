@@ -10,7 +10,7 @@ import { pick } from '../booking/content'
 import { roomTypes } from '../booking/rules'
 import { usePlans } from '../booking/useContent'
 import { PageHeader, SiteFrame } from '../components/SiteFrame'
-import { Icon, Reveal } from '../components/ui'
+import { Icon, Reveal, KeepWords } from '../components/ui'
 import { contents, languages, pagePath, type LangCode, type SitePage } from '../i18n'
 import { Block, InfoList, PhotoCard } from './parts'
 
@@ -187,7 +187,7 @@ export function SightseeingPage({ lang }: { lang: LangCode }) {
             <li key={step.time} className="relative">
               <span aria-hidden="true" className="absolute top-1.5 -left-[29px] size-2.5 rounded-full bg-primary" />
               <p className="text-xs font-bold text-primary">{step.time}</p>
-              <p className="mt-1 font-serif text-lg">{step.title}</p>
+              <p className="mt-1 font-serif text-lg"><KeepWords text={step.title} /></p>
               {step.text && <p className="mt-1 text-sm text-muted-foreground">{step.text}</p>}
             </li>
           ))}

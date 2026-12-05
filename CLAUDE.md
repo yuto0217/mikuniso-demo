@@ -160,6 +160,7 @@ public/          favicon・OGP 画像・robots.txt
 - 見出しは「小さな英字の添え字（`.kicker`、ROOMS など）＋日本語の見出し」の組で、ページ全体でそろえる。数字（年・料金・時刻）の書体もサイト全体で1つにそろえる
 - ボタンは「空室検索・予約」だけを差し色で目立たせ、ほかのボタンは線か文字のリンクにする
 - 動きは控えめにする。スクロールでふわっと表示する `Reveal`、トップの写真のゆっくり寄る動きまで。`prefers-reduced-motion` のときはすべて止める
+- 漢字・カタカナの続き（宮之浦岳・スーパーなど）の途中で改行しないよう、ヒーローの説明・見出しの説明（`Heading` の `lead`）・周辺観光のお散歩の見出しは `KeepWords`（`src/components/ui.tsx`）で出す（Yuto の指示、2026年12月5日。ippachi-demo のコミット 87b5269）。`word-break: auto-phrase` は Chrome・Edge でしか効かないため使わない
 - スマホ表示を優先する。横にはみ出さないこと、画面下の固定ボタンに文字が隠れないことを確かめる
 - ページを移ったら、いちばん上から表示する（`SiteFrame` で `useLocation` の pathname・hash を見る `useLayoutEffect` を置き、hash がなければ `window.scrollTo({ top: 0, behavior: 'instant' })`。ページ内のリンク `#…` のときはその位置へ。fukinotou-demo のコミット 8928747 と同じ）
 - ヘッダーは「宿名・ページのタブ・空室検索・予約ボタン・言語の切り替え」だけにする。ページへのリンクはタブだけに置き、同じリンクを出すメニューボタン（三本線）や全画面メニューは置かない（Yuto の指示、2026年12月5日。fukinotou-demo のコミット ffd747e と同じ）

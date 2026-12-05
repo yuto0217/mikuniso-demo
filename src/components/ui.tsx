@@ -55,7 +55,7 @@ export function Heading({
             tone === 'dark' ? 'text-ink-foreground/80' : 'text-muted-foreground'
           }`}
         >
-          {lead}
+          <KeepWords text={lead} />
         </p>
       )}
     </div>
@@ -128,5 +128,26 @@ export function Icon({ name, className = 'size-5', ...props }: { name: IconName 
     >
       {iconPaths[name]}
     </svg>
+  )
+}
+
+/**
+ * 日本語の文章で、漢字の続き（宮之浦岳など）とカタカナの続き（スーパーなど）の途中で改行しないようにする。
+ * word-break: auto-phrase は Chrome・Edge でしか効かないため、Safari などでも効くよう語ごとに折り返しを止める
+ */
+export function KeepWords({ text }: { text: string }) {
+  const parts = text.split(/([\p{Script=Han}々〆]{2,8}|[\p{Script=Katakana}ー]{2,10})/u)
+  return (
+    <>
+      {parts.map((part, i) =>
+        i % 2 === 1 ? (
+          <span key={i} className="whitespace-nowrap">
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
   )
 }

@@ -5,7 +5,7 @@ import { formatYen } from '../booking/client'
 import { pick } from '../booking/content'
 import { usePlans } from '../booking/useContent'
 import { SiteFrame } from '../components/SiteFrame'
-import { Heading, Icon, Reveal } from '../components/ui'
+import { Heading, Icon, Reveal, KeepWords } from '../components/ui'
 import { contents, languages, pagePath, type LangCode, type SitePage } from '../i18n'
 import { storyKinds } from '../i18n/types'
 import { NewsSection } from './NewsPage'
@@ -70,7 +70,9 @@ export function HomePage({ lang }: { lang: LangCode }) {
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-md text-sm leading-loose text-ink-foreground/90 md:text-base">{t.home.lead}</p>
+          <p className="mt-6 max-w-md text-sm leading-loose text-ink-foreground/90 md:text-base">
+            <KeepWords text={t.home.lead} />
+          </p>
         </div>
       </section>
 

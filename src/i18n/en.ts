@@ -10,6 +10,7 @@ export const en: Content = {
     notice: 'This website is a sample created for a proposal.',
   },
   innName: 'Naeba Mikuniso',
+  area: 'NAEBA, NIIGATA',
   nav: {
     home: 'Home',
     rooms: 'Rooms',
@@ -65,16 +66,46 @@ export const en: Content = {
   about: {
     concept: {
       body: [
-        'Naeba Mikuniso is a family-run minshuku near Naeba Ski Resort. We carry on the inn built by our late father and mother, and in the winter of 2026–2027 we welcome our 63rd year.',
+        'Naeba Mikuniso is a family-run minshuku near Naeba Ski Resort.',
         'From the large windows of our dining room you can see the ski slopes: the night-skiing lights at dinnertime in winter, and winter fireworks over the New Year and on weekends.',
-        'We hope to welcome you warmly, so that you will want to stay with us again.',
       ],
     },
-    history: {
-      heading: 'Our history',
-      items: [
-        { year: '63rd year', text: 'In the winter of 2026–2027 we welcome our 63rd year' },
-        { year: 'Family-run', text: 'Our family carries on the inn built by our late father and mother' },
+    story: {
+      heading: 'The story of Mikuniso',
+      lead: 'Near Naeba Ski Resort, we welcome our 63rd year in the winter of 2026–2027. Here is our story so far, and what lies ahead.',
+      episodes: [
+        {
+          kind: 'origin',
+          label: 'How it began',
+          title: 'Carrying on the inn our parents built',
+          body: [
+            'Naeba Mikuniso was built by our late father and mother. Our family now carries it on, and we have welcomed many guests, skiers above all.',
+          ],
+        },
+        {
+          kind: 'craft',
+          label: 'What we care about',
+          title: 'Koshihikari rice, polished fresh each day',
+          body: [
+            'We buy Uonuma Koshihikari as brown rice directly from farmers and polish only what we need each day with our own rice mill. Refills of freshly cooked rice are free.',
+          ],
+        },
+        {
+          kind: 'land',
+          label: 'This place',
+          title: 'Through Naeba’s seasons',
+          body: [
+            'Skiing and winter fireworks in winter, the Fuji Rock Festival in summer, and autumn leaves from the Dragondola. We welcome our guests through each of Naeba’s seasons.',
+          ],
+        },
+        {
+          kind: 'future',
+          label: 'Looking ahead',
+          title: 'A home away from home',
+          body: [
+            'We hope to be like a second hometown you want to come back to each time you visit Naeba. We hope to welcome you warmly, so that you will want to stay with us again.',
+          ],
+        },
       ],
     },
     local: {

@@ -7,6 +7,7 @@ import { usePlans } from '../booking/useContent'
 import { SiteFrame } from '../components/SiteFrame'
 import { Heading, Icon, Reveal } from '../components/ui'
 import { contents, languages, pagePath, type LangCode, type SitePage } from '../i18n'
+import { storyKinds } from '../i18n/types'
 import { NewsSection } from './NewsPage'
 
 /** 各ページへの入口のカード（写真と、写真のどこを見せるか） */
@@ -22,9 +23,12 @@ const cards: { page: SitePage; image: string; position?: string }[] = [
 /** WELCOME の「土地の魅力」の写真（文章の並び順：苗場スキー場・フジロック・ドラゴンドラ） */
 const localPhotos = [P.slope, P.summer, P.autumn]
 
+/** 宿の物語の横に置く写真（1枚だけ。宿の外観・玄関・オーナーの写真など） */
+const storyPhoto = P.hero
+
 /**
  * トップページ：大きな写真で宿の雰囲気を伝える（予約はヘッダー・スマホ下部のボタンから）。
- * 下に、お知らせ・WELCOME（宿のコンセプト・土地の魅力・あゆみを写真中心で）・各ページへの入口・宿泊プラン（管理画面で更新）
+ * 下に、お知らせ・WELCOME（宿のコンセプト・土地の魅力を写真中心で）・宿の物語・各ページへの入口・宿泊プラン（管理画面で更新）
  */
 export function HomePage({ lang }: { lang: LangCode }) {
   const t = contents[lang]
@@ -32,6 +36,12 @@ export function HomePage({ lang }: { lang: LangCode }) {
   const locale = languages.find((l) => l.code === lang)!.htmlLang
   const plans = usePlans()
   const { hash } = useLocation()
+  // 宿の物語：書いてあるエピソードだけを決まった順に並べ、「これからの思い」は最後に別に出す
+  const episodes = a.story.episodes
+    .filter((ep) => ep.body.some((p) => p.trim()))
+    .sort((x, y) => storyKinds.indexOf(x.kind) - storyKinds.indexOf(y.kind))
+  const stories = episodes.filter((ep) => ep.kind !== 'future')
+  const future = episodes.find((ep) => ep.kind === 'future')
 
   // 以前の「宿について」の URL（/about）から来たときは、WELCOME の場所を見せる
   useEffect(() => {
@@ -67,7 +77,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
       {/* お知らせ（管理画面で更新。1件もなければ出さない）。宿の紹介より先に見せる */}
       <NewsSection lang={lang} />
 
-      {/* WELCOME：宿のコンセプト・土地の魅力・あゆみ（以前の「宿について」のページ）。写真を大きく見せる */}
+      {/* WELCOME：宿のコンセプト・土地の魅力（以前の「宿について」のページ）。写真を大きく見せる */}
       <section id="about" className="relative isolate scroll-mt-32 overflow-hidden px-5 pt-20 pb-16 md:pt-28 md:pb-24">
         <div className="mx-auto max-w-6xl">
           {/* WELCOME：見出しを先に、その下に大きな写真1枚と短い紹介文 */}
@@ -121,21 +131,66 @@ export function HomePage({ lang }: { lang: LangCode }) {
         </div>
       </section>
 
-      {/* 宿のあゆみ：白い背景に年表を並べる */}
-      <section className="px-5 py-20 md:py-28">
-        <Reveal className="mx-auto max-w-6xl">
-          <p className="kicker text-center">HISTORY</p>
-          <h3 className="mt-3 text-center font-serif text-2xl md:text-3xl">{a.history.heading}</h3>
-          <ol className="mx-auto mt-12 grid max-w-3xl gap-8 sm:grid-cols-2 md:gap-10">
-            {a.history.items.map((item) => (
-              <li key={item.year} className="border-l-2 border-primary/40 pl-5">
-                <p className="font-serif text-2xl text-primary">{item.year}</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
-      </section>
+      {/* 宿の物語：年表ではなく、エピソードを短い文章で。最後は「これからの思い」で締めて予約につなげる */}
+      {episodes.length > 0 && (
+        <section id="story" className="scroll-mt-32 px-5 py-20 md:py-28">
+          <div className="mx-auto max-w-6xl">
+            <Reveal>
+              <Heading kicker="OUR STORY" title={a.story.heading} lead={a.story.lead} />
+            </Reveal>
+            {stories.length > 0 && (
+              <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-14">
+                <div className="-mx-5 md:sticky md:top-32 md:col-span-5 md:mx-0 md:self-start">
+                  <Reveal>
+                    <img
+                      src={storyPhoto}
+                      alt=""
+                      loading="lazy"
+                      className="aspect-[4/3] w-full rounded-sm object-cover md:aspect-[4/5]"
+                    />
+                  </Reveal>
+                </div>
+                <ol className="space-y-12 md:col-span-7 md:space-y-16 md:pt-4">
+                  {stories.map((ep) => (
+                    <li key={ep.kind}>
+                      <Reveal>
+                        <p className="kicker flex items-center gap-3">
+                          <span aria-hidden="true" className="h-px w-8 bg-current" />
+                          {ep.label}
+                        </p>
+                        <h3 className="mt-3 font-serif text-xl leading-relaxed font-medium md:text-2xl">{ep.title}</h3>
+                        <div className="mt-4 space-y-4 text-sm leading-loose text-muted-foreground md:text-base">
+                          {ep.body.map((p) => (
+                            <p key={p}>{p}</p>
+                          ))}
+                        </div>
+                      </Reveal>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+            {future && (
+              <Reveal className="mx-auto mt-16 max-w-2xl border-t border-border pt-14 text-center md:mt-24">
+                <p className="kicker">{future.label}</p>
+                <h3 className="mt-3 font-serif text-2xl leading-relaxed font-medium md:text-3xl">{future.title}</h3>
+                <div className="mt-6 space-y-4 text-sm leading-loose text-muted-foreground md:text-base">
+                  {future.body.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+                <Link
+                  to={pagePath(lang, 'reserve')}
+                  className="mt-10 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-8 text-sm font-bold text-accent-foreground transition hover:brightness-110"
+                >
+                  {t.ui.reserveCta}
+                  <Icon name="arrowRight" className="size-4" />
+                </Link>
+              </Reveal>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* 各ページへの入口 */}
       <section className="relative isolate overflow-hidden px-5 py-20 md:py-28">

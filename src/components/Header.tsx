@@ -16,7 +16,7 @@ export function Header({ lang, t, page }: { lang: LangCode; t: Content; page: Pa
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:h-20 md:px-8">
         <Link to={pagePath(lang)} className="flex shrink-0 items-baseline gap-2">
           <span className="font-serif text-base font-bold tracking-[0.08em] sm:text-lg md:text-xl md:tracking-[0.15em]">{t.innName}</span>
-          <span className="hidden text-[10px] tracking-[0.35em] whitespace-nowrap text-muted-foreground sm:inline xl:hidden 2xl:inline">HARA, YATSUGATAKE</span>
+          <span className="hidden text-[10px] tracking-[0.35em] whitespace-nowrap text-muted-foreground sm:inline xl:hidden 2xl:inline">{t.area}</span>
         </Link>
 
         <PageTabs lang={lang} t={t} className="hidden items-center gap-4 text-sm xl:flex" />

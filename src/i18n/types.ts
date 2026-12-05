@@ -20,12 +20,26 @@ export type SitePage = (typeof sitePages)[number]
 
 type Item = { label: string; value: string }
 
+/**
+ * 宿の物語（トップの OUR STORY）のエピソードの種類。並び順はこの順で、最後は必ず「これからの思い」。
+ * origin：始めたきっかけ（なぜこの場所で、なぜ宿を始めたのか）
+ * early：開業当時の苦労（少しだけ。長い苦労話・愚痴にしない）
+ * guests：お客様との思い出（何度も来てくださる方の話など）
+ * craft：こだわりが生まれた理由（今の魅力とつながる話）
+ * land：土地への思い（まわりの自然・季節・地元の人とのつながり）
+ * future：これからの思い（どんな時間を過ごしてほしいか。予約の後押しになるよう最後に置く）
+ */
+export const storyKinds = ['origin', 'early', 'guests', 'craft', 'land', 'future'] as const
+export type StoryKind = (typeof storyKinds)[number]
+
 export interface Content {
   meta: { title: string; description: string }
   /** 画面の一番上に出す「見本サイトです」の表示 */
   demo: { notice: string }
   /** 宿の名前（ロゴ・フッター） */
   innName: string
+  /** ヘッダーの宿名の横に出す地名の英字（例：HARA, YATSUGATAKE） */
+  area: string
   /** メニューに出す各ページの名前 */
   nav: { home: string } & Record<SitePage, string>
   /** 各ページの上の見出し（タイトルと、ひとこと説明） */
@@ -44,10 +58,20 @@ export interface Content {
     /** 各ページへの入口のカードの説明 */
     cards: Partial<Record<SitePage, string>>
   }
-  /** トップページの WELCOME（宿のコンセプト・あゆみ・土地の魅力） */
+  /** トップページの WELCOME（宿のコンセプト・土地の魅力）と、宿の物語 */
   about: {
     concept: { body: string[] }
-    history: { heading: string; items: { year: string; text: string }[] }
+    /**
+     * 宿の物語。年表ではなく、エピソードを短い文章で並べる。6種類すべてそろわなくてよい
+     * （分かっているものだけ書く。分からないエピソードは作らず、項目ごと書かない）。
+     * エピソードが1つもなければ区切りごと出さない（HomePage.tsx）
+     */
+    story: {
+      heading: string
+      /** 見出しの下の短い1〜2文（開業年などの数字はここに入れる） */
+      lead: string
+      episodes: { kind: StoryKind; label: string; title: string; body: string[] }[]
+    }
     local: { heading: string; lead: string; items: { title: string; text: string }[] }
   }
   rooms: {

@@ -66,13 +66,11 @@ export const en: Content = {
   about: {
     concept: {
       body: [
-        'Naeba Mikuniso is a family-run minshuku near Naeba Ski Resort.',
+        'Naeba Mikuniso is a family-run minshuku near Naeba Ski Resort. We welcome our 63rd year in the winter of 2026–2027.',
         'From the large windows of our dining room you can see the ski slopes: the night-skiing lights at dinnertime in winter, and winter fireworks over the New Year and on weekends.',
       ],
     },
     story: {
-      heading: 'The story of Mikuniso',
-      lead: 'Near Naeba Ski Resort, we welcome our 63rd year in the winter of 2026–2027. Here is our story so far, and what lies ahead.',
       episodes: [
         {
           kind: 'origin',

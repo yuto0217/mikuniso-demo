@@ -20,15 +20,15 @@ const cards: { page: SitePage; image: string; position?: string }[] = [
   { page: 'guide', image: P.roomLarge },
 ]
 
-/** WELCOME の「土地の魅力」の写真（文章の並び順：苗場スキー場・フジロック・ドラゴンドラ） */
-const localPhotos = [P.slope, P.summer, P.autumn]
+/** WELCOME の写真（1枚だけ。宿の物語の横にも止めておく） */
+const welcomePhoto = P.dining
 
-/** 宿の物語の横に置く写真（1枚だけ。宿の外観・玄関・オーナーの写真など） */
-const storyPhoto = P.hero
+/** 土地の魅力（LOCAL）の写真（文章の並び順：苗場スキー場・フジロック・ドラゴンドラ） */
+const localPhotos = [P.slope, P.summer, P.autumn]
 
 /**
  * トップページ：大きな写真で宿の雰囲気を伝える（予約はヘッダー・スマホ下部のボタンから）。
- * 下に、お知らせ・WELCOME（宿のコンセプト・土地の魅力を写真中心で）・宿の物語・各ページへの入口・宿泊プラン（管理画面で更新）
+ * 下に、お知らせ・WELCOME（宿のコンセプトと宿の物語）・土地の魅力（LOCAL）・各ページへの入口・宿泊プラン（管理画面で更新）
  */
 export function HomePage({ lang }: { lang: LangCode }) {
   const t = contents[lang]
@@ -77,80 +77,32 @@ export function HomePage({ lang }: { lang: LangCode }) {
       {/* お知らせ（管理画面で更新。1件もなければ出さない）。宿の紹介より先に見せる */}
       <NewsSection lang={lang} />
 
-      {/* WELCOME：宿のコンセプト・土地の魅力（以前の「宿について」のページ）。写真を大きく見せる */}
-      <section id="about" className="relative isolate scroll-mt-32 overflow-hidden px-5 pt-20 pb-16 md:pt-28 md:pb-24">
+      {/* WELCOME：宿のコンセプトと宿の物語を1つの区切りに。写真は1枚だけ（広い画面では文章の横に止めておく） */}
+      <section id="about" className="scroll-mt-32 px-5 pt-20 pb-16 md:pt-28 md:pb-24">
         <div className="mx-auto max-w-6xl">
-          {/* WELCOME：見出しを先に、その下に大きな写真1枚と短い紹介文 */}
           <Reveal>
             <Heading kicker="WELCOME" title={t.home.introHeading} />
           </Reveal>
-          <Reveal className="mt-12 grid items-center gap-10 md:mt-16 md:grid-cols-12 md:gap-10">
-            <div className="-mx-5 md:col-span-7 md:mx-0 md:-ml-10 lg:-ml-20">
-              <img
-                src={P.dining}
-                alt=""
-                loading="lazy"
-                className="aspect-[4/3] w-full rounded-sm object-cover md:aspect-[5/4]"
-              />
+          <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-14">
+            <div className="-mx-5 md:sticky md:top-32 md:col-span-5 md:mx-0 md:self-start">
+              <Reveal>
+                <img
+                  src={welcomePhoto}
+                  alt=""
+                  loading="lazy"
+                  className="aspect-[4/3] w-full rounded-sm object-cover md:aspect-[4/5]"
+                />
+              </Reveal>
             </div>
-            <div className="md:col-span-5">
-              <div className="space-y-5 text-sm leading-loose text-muted-foreground md:text-base">
+            <div className="md:col-span-7 md:pt-4">
+              <Reveal className="space-y-5 text-sm leading-loose text-muted-foreground md:text-base">
                 {a.concept.body.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
-              </div>
-            </div>
-          </Reveal>
-
-          {/* 土地の魅力：縦長の写真に文字を重ねる */}
-          <Reveal className="mt-20 md:mt-28">
-            <p className="kicker text-center">LOCAL</p>
-            <h3 className="mt-3 text-center font-serif text-2xl leading-relaxed md:text-3xl">{a.local.heading}</h3>
-            <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-loose text-muted-foreground md:text-base">
-              {a.local.lead}
-            </p>
-          </Reveal>
-          <ul className="mt-10 grid gap-5 md:grid-cols-3">
-            {a.local.items.map((item, i) => (
-              <li key={item.title} className={i === 1 ? 'md:translate-y-10' : ''}>
-                <Reveal>
-                  <div
-                    className={`relative aspect-[4/5] overflow-hidden shadow-lg rounded-sm`}
-                  >
-                    <img src={localPhotos[i % 3]} alt="" loading="lazy" className="size-full object-cover" />
-                    <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/15 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-6 text-ink-foreground">
-                      <h4 className="font-serif text-xl">{item.title}</h4>
-                      <p className="mt-2 text-sm leading-relaxed text-ink-foreground/85">{item.text}</p>
-                    </div>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 宿の物語：年表ではなく、エピソードを短い文章で。最後は「これからの思い」で締めて予約につなげる */}
-      {episodes.length > 0 && (
-        <section id="story" className="scroll-mt-32 px-5 py-20 md:py-28">
-          <div className="mx-auto max-w-6xl">
-            <Reveal>
-              <Heading kicker="OUR STORY" title={a.story.heading} lead={a.story.lead} />
-            </Reveal>
-            {stories.length > 0 && (
-              <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-14">
-                <div className="-mx-5 md:sticky md:top-32 md:col-span-5 md:mx-0 md:self-start">
-                  <Reveal>
-                    <img
-                      src={storyPhoto}
-                      alt=""
-                      loading="lazy"
-                      className="aspect-[4/3] w-full rounded-sm object-cover md:aspect-[4/5]"
-                    />
-                  </Reveal>
-                </div>
-                <ol className="space-y-12 md:col-span-7 md:space-y-16 md:pt-4">
+              </Reveal>
+              {/* 宿の物語：年表ではなく、エピソードを短い文章で */}
+              {stories.length > 0 && (
+                <ol className="mt-12 space-y-12 border-t border-border pt-12 md:mt-16 md:space-y-16 md:pt-16">
                   {stories.map((ep) => (
                     <li key={ep.kind}>
                       <Reveal>
@@ -168,29 +120,55 @@ export function HomePage({ lang }: { lang: LangCode }) {
                     </li>
                   ))}
                 </ol>
-              </div>
-            )}
-            {future && (
-              <Reveal className="mx-auto mt-16 max-w-2xl border-t border-border pt-14 text-center md:mt-24">
-                <p className="kicker">{future.label}</p>
-                <h3 className="mt-3 font-serif text-2xl leading-relaxed font-medium md:text-3xl">{future.title}</h3>
-                <div className="mt-6 space-y-4 text-sm leading-loose text-muted-foreground md:text-base">
-                  {future.body.map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
-                </div>
-                <Link
-                  to={pagePath(lang, 'reserve')}
-                  className="mt-10 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-8 text-sm font-bold text-accent-foreground transition hover:brightness-110"
-                >
-                  {t.ui.reserveCta}
-                  <Icon name="arrowRight" className="size-4" />
-                </Link>
-              </Reveal>
-            )}
+              )}
+            </div>
           </div>
-        </section>
-      )}
+          {/* これからの思い：WELCOME の締めくくり。予約につなげる */}
+          {future && (
+            <Reveal className="mx-auto mt-16 max-w-2xl border-t border-border pt-14 text-center md:mt-24">
+              <p className="kicker">{future.label}</p>
+              <h3 className="mt-3 font-serif text-2xl leading-relaxed font-medium md:text-3xl">{future.title}</h3>
+              <div className="mt-6 space-y-4 text-sm leading-loose text-muted-foreground md:text-base">
+                {future.body.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+              <Link
+                to={pagePath(lang, 'reserve')}
+                className="mt-10 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-8 text-sm font-bold text-accent-foreground transition hover:brightness-110"
+              >
+                {t.ui.reserveCta}
+                <Icon name="arrowRight" className="size-4" />
+              </Link>
+            </Reveal>
+          )}
+        </div>
+      </section>
+
+      {/* 土地の魅力（LOCAL）：WELCOME のすぐ後の別の区切り。縦長の写真に文字を重ねる */}
+      <section id="local" className="scroll-mt-32 px-5 py-20 md:py-28">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <Heading kicker="LOCAL" title={a.local.heading} lead={a.local.lead} />
+          </Reveal>
+          <ul className="mt-12 grid gap-5 md:mt-16 md:grid-cols-3">
+            {a.local.items.map((item, i) => (
+              <li key={item.title} className={i === 1 ? 'md:translate-y-10' : ''}>
+                <Reveal>
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-sm shadow-lg">
+                    <img src={localPhotos[i % 3]} alt="" loading="lazy" className="size-full object-cover" />
+                    <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/15 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-6 text-ink-foreground">
+                      <h3 className="font-serif text-xl">{item.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-foreground/85">{item.text}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* 各ページへの入口 */}
       <section className="relative isolate overflow-hidden px-5 py-20 md:py-28">

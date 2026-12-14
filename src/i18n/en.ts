@@ -53,8 +53,8 @@ export const en: Content = {
     more: 'Learn more',
   },
   home: {
-    title: ['Near Naeba Ski Resort,', 'a family-run minshuku'],
-    lead: 'A minshuku on Route 17 in Naeba, Yuzawa, Niigata. In the winter of 2026–2027 we welcome our 63rd year.',
+    title: ['A cozy inn that feels', 'like your hometown'],
+    lead: 'Nestled in the mountains of Yuzawa, Niigata, near Naeba Ski Resort. In the winter of 2026–2027 we welcome our 63rd year.',
     introHeading: 'A hometown inn where you can feel at ease',
     cardsHeading: 'Discover Mikuniso',
   },

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import { Link, useLocation } from 'react-router'
 import { photos as P } from '../assets/photos'
 import { formatYen } from '../booking/client'
@@ -45,6 +45,8 @@ const localPhotos = [P.spot1, P.summer, P.spot2]
 export function HomePage({ lang }: { lang: LangCode }) {
   const t = contents[lang]
   const a = t.about
+  /** WELCOME の小見出しのうち、いちばん長いものの文字数（スマホで1行に収める文字の大きさに使う） */
+  const welcomeTitleChars = Math.max(...a.sections.map((sec) => [...sec.title].length))
   const locale = languages.find((l) => l.code === lang)!.htmlLang
   const plans = usePlans()
   const { hash } = useLocation()
@@ -101,7 +103,16 @@ export function HomePage({ lang }: { lang: LangCode }) {
             {a.sections.map((sec, i) => (
               <li key={sec.title}>
                 <MediaRow image={welcomePhotos[i % welcomePhotos.length]} reverse={i % 2 === 1} wideText>
-                  <h3 className="font-serif text-xl leading-relaxed font-medium md:text-2xl">
+                  {/* 三国荘：日本語の小見出しはスマホでも1行に収める（Yuto の指示、2026年12月14日）。
+                      いちばん長い小見出しの文字数（--n）で、画面の幅に収まる大きさまで文字を小さくする。広い画面は今までどおり */}
+                  <h3
+                    className={`font-serif leading-relaxed font-medium md:text-2xl ${
+                      lang === 'ja'
+                        ? 'text-[length:min(1.25rem,calc((100vw-2.75rem)/var(--n)))] whitespace-nowrap md:whitespace-normal'
+                        : 'text-xl'
+                    }`}
+                    style={{ '--n': welcomeTitleChars } as CSSProperties}
+                  >
                     {/* 読点のあとでだけ改行する */}
                     {sec.title.split(/(?<=、)/).map((phrase) => (
                       <span key={phrase} className="inline-block">

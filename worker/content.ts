@@ -12,7 +12,7 @@
  * 写真は D1 の images テーブルに保存する
  */
 import { contentLangs, contentLimits, type Localized, type News, type Plan } from '../src/booking/content.ts'
-import { isDateString, isRoomType, todayJst } from '../src/booking/rules.ts'
+import { defaultRoomType, isDateString, isRoomType, todayJst } from '../src/booking/rules.ts'
 import { json } from './http.ts'
 
 /* ---------- データベースの行 ⇔ 画面で使う形 ---------- */
@@ -31,7 +31,7 @@ function localized(row: Row, field: string): Localized {
 function toPlan(row: Row): Plan {
   return {
     id: String(row.id),
-    room: isRoomType(row.room_type) ? row.room_type : 'washitsu',
+    room: isRoomType(row.room_type) ? row.room_type : defaultRoomType,
     price: Number(row.price),
     name: localized(row, 'name'),
     desc: localized(row, 'desc'),

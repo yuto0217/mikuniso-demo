@@ -41,7 +41,7 @@ export function SiteFrame({
     <div id="top" className={showReserve ? 'pb-20 md:pb-0' : ''}>
       <title>{title}</title>
       <meta name="description" content={description} />
-      {languages.map((l) => (
+      {languages.length > 1 && languages.map((l) => (
         <link key={l.code} rel="alternate" hrefLang={l.htmlLang} href={pagePath(l.code, page)} />
       ))}
 

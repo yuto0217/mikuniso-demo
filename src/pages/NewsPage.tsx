@@ -75,7 +75,7 @@ export function NewsPage({ lang }: { lang: LangCode }) {
   return (
     <SiteFrame lang={lang} page="news" title={`${t.pages.news.title}｜${t.innName}`} description={t.pages.news.lead}>
       <PageHeader
-        image={P.hero}
+        image={P.exterior}
         kicker="NEWS"
         title={t.pages.news.title}
         lead={t.pages.news.lead}

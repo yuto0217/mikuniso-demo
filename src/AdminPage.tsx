@@ -4,8 +4,9 @@ import { PlansAdmin } from './admin/PlansAdmin'
 import { api } from './admin/shared'
 import { addMonths, formatDate, formatMonth, formatYen, monthDays, weekdayLabels } from './booking/client'
 import type { Plan } from './booking/content'
-import { nightsOf, roomTypes, todayJst, type RoomType } from './booking/rules'
+import { nightsOf, roomLabels, roomTypes, todayJst, type RoomType } from './booking/rules'
 import { Icon } from './components/ui'
+import { ja } from './i18n/ja'
 
 /**
  * 宿の方が使う管理画面（/admin・日本語のみ）。パスワードでログインして使う。
@@ -40,9 +41,9 @@ interface AdminBooking {
   cancelled_at: string | null
 }
 
-const roomLabel: Record<RoomType, string> = { washitsu: '和室' }
-const roomShort: Record<RoomType, string> = { washitsu: '和室' }
-const roomInitial: Record<RoomType, string> = { washitsu: '和' }
+const roomLabel: Record<RoomType, string> = roomLabels
+const roomShort: Record<RoomType, string> = roomLabels
+const roomInitial = Object.fromEntries(Object.entries(roomLabels).map(([k, v]) => [k, v.slice(0, 1)])) as Record<RoomType, string>
 const langLabel: Record<string, string> = { ja: '日本語', en: '英語' }
 
 export function AdminPage() {
@@ -60,11 +61,11 @@ export function AdminPage() {
 
   return (
     <div className="min-h-svh bg-secondary">
-      <title>管理画面｜苗場三国荘</title>
+      <title>{`管理画面｜${ja.innName}`}</title>
       <meta name="robots" content="noindex, nofollow" />
       <header className="border-b bg-ink text-ink-foreground">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
-          <p className="font-serif tracking-[0.15em]">苗場三国荘 管理画面</p>
+          <p className="font-serif tracking-[0.15em]">{ja.innName} 管理画面</p>
           {state === 'in' && (
             <button
               type="button"

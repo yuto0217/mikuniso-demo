@@ -1,6 +1,6 @@
 /**
- * 宿の中身を紹介するページ：客室・お料理・館内と過ごし方（宿のコンセプトなどはトップの WELCOME）
- * 三国荘のお風呂は天然の温泉ではない（人工温泉）ため、温泉のページは外し、お風呂は館内のページで案内している
+ * 宿の中身を紹介するページ：客室・温泉・お料理・館内施設（宿のコンセプトなどはトップの WELCOME）
+ * 温泉のない宿は、温泉のページを sitePages に入れず、お風呂は館内のページで案内する
  * 文章は src/i18n/ の各言語のファイル。写真は AI で生成したイメージ（本物が届いたら差し替える）
  */
 import type { ReactNode } from 'react'
@@ -10,7 +10,7 @@ import { usePlans } from '../booking/useContent'
 import { PageHeader, SiteFrame } from '../components/SiteFrame'
 import { Icon, Reveal } from '../components/ui'
 import { contents, languages, type LangCode, type SitePage } from '../i18n'
-import { Block, MediaRow, PhotoCard } from './parts'
+import { Block, InfoList, MediaRow, PhotoCard } from './parts'
 
 /** ページの枠（タイトル・説明・上の写真） */
 function StayPage({
@@ -50,8 +50,8 @@ export function RoomsPage({ lang }: { lang: LangCode }) {
   const r = t.rooms
   const locale = languages.find((l) => l.code === lang)!.htmlLang
   const plans = usePlans()
-  // 写真は文章の並び順（6畳・8〜12畳）に合わせる
-  const photos = [P.room, P.roomLarge]
+  // 写真は文章の並び順に合わせる（room1・room2）
+  const photos = [P.room1, P.room2]
 
   /** その部屋のプランの一番安い料金（宿の方が管理画面で決めたもの） */
   const lowestPrice = (room: (typeof r.items)[number]['type']) => {
@@ -60,7 +60,7 @@ export function RoomsPage({ lang }: { lang: LangCode }) {
   }
 
   return (
-    <StayPage lang={lang} page="rooms" kicker="ROOMS" image={P.roomLarge}>
+    <StayPage lang={lang} page="rooms" kicker="ROOMS" image={P.room2} position="center 60%">
       <Block>
         <div className="space-y-16 md:space-y-24">
           {r.items.map((room, i) => (
@@ -117,18 +117,60 @@ export function RoomsPage({ lang }: { lang: LangCode }) {
   )
 }
 
+/* ---------- 温泉・お風呂（sitePages に 'onsen' がある宿だけ） ---------- */
+
+export function OnsenPage({ lang }: { lang: LangCode }) {
+  const o = contents[lang].onsen
+  if (!o) return null
+  return (
+    <StayPage lang={lang} page="onsen" kicker={o.kicker ?? 'ONSEN'} image={P.bath1 ?? P.hero}>
+      <Block>
+        <div className="space-y-16 md:space-y-24">
+          {o.baths.map((bath, i) => (
+            // 写真は前から bath1・bath2。3つ目からは2枚を繰り返す
+            <MediaRow key={bath.name} image={[P.bath1, P.bath2].filter(Boolean)[i % 2] ?? P.hero} reverse={i % 2 === 1}>
+              <h2 className="font-serif text-2xl leading-snug">{bath.name}</h2>
+              {bath.hours && (
+                <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+                  <Icon name="clock" className="size-4 text-primary" />
+                  {bath.hours}
+                </p>
+              )}
+              <p className="mt-4 text-sm leading-loose md:text-base">{bath.text}</p>
+            </MediaRow>
+          ))}
+        </div>
+      </Block>
+      <Block kicker="SPRING" title={o.spring.heading} narrow>
+        <InfoList items={o.spring.items} />
+        {o.spring.note && <p className="mt-3 text-xs text-muted-foreground">※ {o.spring.note}</p>}
+      </Block>
+      <Block kicker="MANNERS" title={o.rules.heading} narrow>
+        <ul className="space-y-3">
+          {o.rules.items.map((item) => (
+            <li key={item} className="flex gap-3 text-sm leading-relaxed md:text-base">
+              <Icon name="check" className="mt-1 size-4 shrink-0 text-primary" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </Block>
+    </StayPage>
+  )
+}
+
 /* ---------- お料理 ---------- */
 
 export function CuisinePage({ lang }: { lang: LangCode }) {
   const c = contents[lang].cuisine
   return (
-    <StayPage lang={lang} page="cuisine" kicker="DINING" image={P.dinner}>
+    <StayPage lang={lang} page="cuisine" kicker="DINING" image={P.meal1}>
       <Block wide>
         <div className="grid gap-6 md:grid-cols-2">
           {c.meals.map((meal, i) => (
             <Reveal key={meal.name} className="h-full">
-              {/* 写真は文章の並び順（夕食・朝食＝食堂）に合わせる */}
-              <PhotoCard image={[P.dinner, P.dining][i % 2]}>
+              {/* 写真は文章の並び順に合わせる（meal1・meal2） */}
+              <PhotoCard image={[P.meal1, P.meal2][i % 2]}>
                 <h2 className="font-serif text-2xl">{meal.name}</h2>
                 <p className="mt-2 text-sm font-medium text-primary">{meal.style}</p>
                 {meal.time && (
@@ -144,9 +186,10 @@ export function CuisinePage({ lang }: { lang: LangCode }) {
         </div>
       </Block>
       <Block tone="tint">
-        <MediaRow image={P.rice} reverse>
+        <MediaRow image={P.food} reverse>
           <p className="kicker">RICE</p>
           <h2 className="mt-3 font-serif text-2xl">{c.menu.heading}</h2>
+          {/* 三国荘はお米のこだわりを文章で書く（テンプレートは一覧） */}
           <div className="mt-6 space-y-4 text-sm leading-loose md:text-base">
             {c.menu.body.map((p) => (
               <p key={p}>{p}</p>
@@ -162,19 +205,19 @@ export function CuisinePage({ lang }: { lang: LangCode }) {
   )
 }
 
-/* ---------- 館内・過ごし方 ---------- */
+/* ---------- 館内施設（共用の設備） ---------- */
 
 export function FacilitiesPage({ lang }: { lang: LangCode }) {
   const f = contents[lang].facilities
   return (
-    <StayPage lang={lang} page="facilities" kicker="FACILITIES" image={P.dining}>
+    <StayPage lang={lang} page="facilities" kicker="FACILITIES" image={P.lounge}>
       <Block wide>
         <ul className="grid gap-5 sm:grid-cols-2 md:gap-6">
           {f.items.map((item, i) => (
             <li key={item.name}>
               <Reveal className="h-full">
-                {/* 写真は文章の並び順（食堂・スキーの設備）に合わせる。お風呂・ロビーは写真がまだないので文章だけ */}
-                <PhotoCard image={[P.dining, P.slope][i]}>
+                {/* 写真は前から2つ（食堂＝lounge・スキーの設備＝spot1 のゲレンデ）。3つ目からは文章だけ */}
+                <PhotoCard image={[P.lounge, P.spot1][i]}>
                   <h2 className="font-serif text-xl">{item.name}</h2>
                   {item.hours && (
                     <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
@@ -185,20 +228,6 @@ export function FacilitiesPage({ lang }: { lang: LangCode }) {
                   <p className="mt-3 text-sm leading-relaxed">{item.text}</p>
                 </PhotoCard>
               </Reveal>
-            </li>
-          ))}
-        </ul>
-      </Block>
-      <Block kicker="SEASONS" title={f.activities.heading} tone="tint" wide>
-        <ul className="grid gap-5 md:grid-cols-3 md:gap-6">
-          {f.activities.items.map((item, i) => (
-            <li key={item.name}>
-              {/* 写真は文章の並び順（冬・夏・秋）に合わせる */}
-              <PhotoCard image={[P.slope, P.summer, P.autumn][i]}>
-                <h3 className="font-serif text-lg">{item.name}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-                <p className="mt-4 text-xs font-bold text-primary">{item.note}</p>
-              </PhotoCard>
             </li>
           ))}
         </ul>

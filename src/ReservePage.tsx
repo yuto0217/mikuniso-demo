@@ -14,6 +14,7 @@ import {
 } from './booking/client'
 import { pick } from './booking/content'
 import {
+  defaultRoomType,
   addDays,
   arrivalTimes,
   bookableRange,
@@ -81,7 +82,7 @@ export function ReservePage({ lang }: { lang: LangCode }) {
   const [error, setError] = useState('')
   const [done, setDone] = useState<BookingResult | null>(null)
 
-  const room = plan?.room ?? 'washitsu'
+  const room = plan?.room ?? defaultRoomType
   const roomRule = roomTypes[room]
   // 人数は、選んだプランの部屋の定員の範囲に収める
   const guests = Math.min(Math.max(guestsInput, roomRule.minGuests), roomRule.maxGuests)

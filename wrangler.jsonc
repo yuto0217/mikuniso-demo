@@ -24,7 +24,28 @@
 			"binding": "DB",
 			"database_name": "mikuniso-demo-db"
 		}
-	]
+	],
+	// 三国荘は、見本どうしで D1 を共有する前から専用の D1（mikuniso-demo-db）を使っているため、そのまま（DB_PREFIX は空。worker/db.ts）
+	// 本番にするときもこの D1 をそのまま使える
+	"vars": {
+		"DB_PREFIX": ""
+	},
+	/**
+	 * プレビュー（Workers Builds が作る確認用の版）の設定。Wrangler の決まりで必須（ないとビルドが失敗する）。
+	 * この宿の本番の D1 には触れず、見本どうしで共有している D1（yokohamaya-demo-db）を、テーブル名の接頭辞 mikuniso_preview を付けて使う（worker/db.ts）
+	 */
+	"previews": {
+		"vars": {
+			"DB_PREFIX": "mikuniso_preview"
+		},
+		"d1_databases": [
+			{
+				"binding": "DB",
+				"database_name": "yokohamaya-demo-db",
+				"database_id": "8b4dd7c2-fcfa-4c9b-aebb-ce09ddf217e9"
+			}
+		]
+	},
 	/**
 	 * シークレット（コードに書かない）
 	 *   ADMIN_PASSWORD: 管理画面（/admin）のパスワード。

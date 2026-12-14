@@ -2,11 +2,11 @@ import { lazy, StrictMode, Suspense, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, Navigate } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import { languages, pagePath, type LangCode, type PageKind } from './i18n'
+import { languages, pagePath, sitePages, type LangCode, type PageKind } from './i18n'
 import { AccessPage, GuidePageView, PlansPage, SightseeingPage } from './pages/GuidePages'
 import { HomePage } from './pages/HomePage'
 import { NewsPage } from './pages/NewsPage'
-import { CuisinePage, FacilitiesPage, RoomsPage } from './pages/StayPages'
+import { CuisinePage, FacilitiesPage, OnsenPage, RoomsPage } from './pages/StayPages'
 import { ReservePage } from './ReservePage'
 import './index.css'
 
@@ -14,9 +14,10 @@ import './index.css'
 const AdminPage = lazy(() => import('./AdminPage').then((m) => ({ default: m.AdminPage })))
 
 /** ページの種類 → 画面。URL は pagePath()（日本語は /rooms、英語は /en/rooms など） */
-const pages: Record<PageKind, (props: { lang: LangCode }) => ReactElement> = {
+const pages: Record<PageKind, (props: { lang: LangCode }) => ReactElement | null> = {
   home: HomePage,
   rooms: RoomsPage,
+  onsen: OnsenPage,
   cuisine: CuisinePage,
   facilities: FacilitiesPage,
   plans: PlansPage,
@@ -27,13 +28,16 @@ const pages: Record<PageKind, (props: { lang: LangCode }) => ReactElement> = {
   reserve: ReservePage,
 }
 
+/** この宿で使うページ（sitePages にないページ、たとえば温泉のない宿の onsen は作らない） */
+const usedPages: PageKind[] = ['home', ...sitePages, 'reserve']
+
 /**
  * すべての言語 × すべてのページ。それ以外の URL は日本語のトップページ。
  * /admin は宿の方の管理画面（予約・お知らせ・プランと料金）
  */
 const router = createBrowserRouter([
   ...languages.flatMap((lang) =>
-    (Object.keys(pages) as PageKind[]).map((page) => {
+    usedPages.map((page) => {
       const Page = pages[page]
       return { path: pagePath(lang.code, page), element: <Page lang={lang.code} /> }
     }),

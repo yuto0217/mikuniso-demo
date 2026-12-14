@@ -53,7 +53,7 @@ export function PlansPage({ lang }: { lang: LangCode }) {
   const roomName = (type: string) => t.rooms.items.find((r) => r.type === type)?.name ?? type
 
   return (
-    <GuidePage lang={lang} page="plans" kicker="PLANS" image={P.dining}>
+    <GuidePage lang={lang} page="plans" kicker="PLANS" image={P.hero}>
       <Block>
         {(plans.error || plans.data?.length === 0) && (
           <p className="text-center text-sm text-muted-foreground">{t.plans.empty}</p>
@@ -112,7 +112,7 @@ export function PlansPage({ lang }: { lang: LangCode }) {
 export function AccessPage({ lang }: { lang: LangCode }) {
   const a = contents[lang].access
   return (
-    <GuidePage lang={lang} page="access" kicker="ACCESS" image={P.hero}>
+    <GuidePage lang={lang} page="access" kicker="ACCESS" image={P.exterior}>
       <Block>
         <div className="grid gap-10 md:grid-cols-2 md:gap-14">
           <Reveal>
@@ -161,19 +161,22 @@ function MapEmbed({ label, query }: { label: string; query: string }) {
 export function SightseeingPage({ lang }: { lang: LangCode }) {
   const s = contents[lang].sightseeing
   return (
-    <GuidePage lang={lang} page="sightseeing" kicker="SIGHTSEEING" image={P.autumn}>
+    <GuidePage lang={lang} page="sightseeing" kicker="SIGHTSEEING" image={P.spot2}>
       <Block wide>
         <ul className="grid gap-5 sm:grid-cols-2 md:gap-6">
           {s.spots.map((spot, i) => (
             <li key={spot.name}>
               <Reveal className="h-full">
-                {/* 写真は文章の並び順（苗場スキー場・ドラゴンドラ）に合わせる。ほかは写真がまだないので文章だけ */}
-                <PhotoCard image={[P.slope, P.autumn][i]}>
-                  <p className="inline-flex items-center gap-1 text-xs font-bold text-primary">
-                    <Icon name="mapPin" className="size-3.5" />
-                    {spot.distance}
-                  </p>
-                  <h2 className="mt-2 font-serif text-xl">{spot.name}</h2>
+                {/* 写真は前から2つ（spot1・spot2）。3つ目からは文章だけ */}
+                <PhotoCard image={[P.spot1, P.spot2][i]}>
+                  {/* 距離が分からないとき（空欄）は出さない */}
+                  {spot.distance && (
+                    <p className="mb-2 inline-flex items-center gap-1 text-xs font-bold text-primary">
+                      <Icon name="mapPin" className="size-3.5" />
+                      {spot.distance}
+                    </p>
+                  )}
+                  <h2 className="font-serif text-xl">{spot.name}</h2>
                   {spot.text && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{spot.text}</p>}
                 </PhotoCard>
               </Reveal>
@@ -202,13 +205,14 @@ export function SightseeingPage({ lang }: { lang: LangCode }) {
 export function GuidePageView({ lang }: { lang: LangCode }) {
   const g = contents[lang].guide
   return (
-    <GuidePage lang={lang} page="guide" kicker="INFORMATION" image={P.room}>
+    <GuidePage lang={lang} page="guide" kicker="INFORMATION" image={P.exterior}>
       <Block kicker="INFORMATION" title={g.info.heading} narrow>
         <InfoList items={g.info.items} />
       </Block>
       <Block kicker="CANCELLATION" title={g.cancel.heading} tone="tint" narrow>
-        <InfoList items={g.cancel.items} labelWidth="13rem" />
-        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">※ {g.cancel.note}</p>
+        {/* キャンセル規定が分からない宿は items を空にし、note に「お問い合わせください」と書く */}
+        {g.cancel.items.length > 0 && <InfoList items={g.cancel.items} labelWidth="13rem" />}
+        <p className={`${g.cancel.items.length > 0 ? 'mt-4 text-xs' : 'text-sm'} leading-relaxed text-muted-foreground`}>※ {g.cancel.note}</p>
       </Block>
       <Block kicker="FAQ" title={g.faq.heading} narrow>
         <div className="space-y-3">

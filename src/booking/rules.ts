@@ -16,6 +16,12 @@ export type RoomType = keyof typeof roomTypes
 
 export const isRoomType = (v: unknown): v is RoomType => typeof v === 'string' && v in roomTypes
 
+/** 管理画面に出す部屋の種類の名前 */
+export const roomLabels: Record<RoomType, string> = { washitsu: '和室' }
+
+/** プランに部屋の種類がないときなどに使う、最初の部屋の種類 */
+export const defaultRoomType = Object.keys(roomTypes)[0] as RoomType
+
 /** 一度に予約できる最大の泊数 */
 export const maxNights = 7
 /** 何日先まで予約できるか（今日から数えて） */

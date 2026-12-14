@@ -14,6 +14,7 @@ export const en: Content = {
   nav: {
     home: 'Home',
     rooms: 'Rooms',
+    onsen: 'Hot Springs',
     cuisine: 'Dining',
     facilities: 'Facilities',
     plans: 'Plans',
@@ -27,10 +28,11 @@ export const en: Content = {
       title: 'Rooms',
       lead: 'All 10 rooms are Japanese-style tatami rooms. Rooms on the slope side look out over Naeba Ski Resort.',
     },
+    onsen: { title: 'Hot Springs', lead: '' },
     cuisine: { title: 'Dining', lead: 'Dinner and breakfast are served in our dining room with a view of the slopes.' },
     facilities: {
       title: 'Facilities',
-      lead: 'Our dining room, ski facilities and bath, and the seasonal pleasures of Naeba.',
+      lead: 'Our dining room, ski facilities, bath and lobby.',
     },
     plans: {
       title: 'Plans',
@@ -57,12 +59,26 @@ export const en: Content = {
     cardsHeading: 'Discover Mikuniso',
   },
   about: {
-    concept: {
-      body: [
-        'Naeba Mikuniso is a family-run minshuku near Naeba Ski Resort. We carry on the inn built by our late father and mother, and this winter we welcome our 63rd year. From the large windows of our dining room you can see the ski slopes: the night-skiing lights at dinnertime in winter, and winter fireworks over the New Year and on weekends.',
-      ],
-    },
-    story: { episodes: [] },
+    sections: [
+      {
+        title: 'Stay at a family-run minshuku, near Naeba Ski Resort',
+        body: [
+          'Naeba Mikuniso is a family-run minshuku near Naeba Ski Resort. We carry on the inn built by our late father and mother, and this winter we welcome our 63rd year.',
+        ],
+      },
+      {
+        title: 'Gather for dinner, looking out over the slopes',
+        body: [
+          'From the large windows of our dining room you can see Naeba Ski Resort and Mt. Naeba. In winter you can see the night-skiing lights at dinnertime, and winter fireworks over the New Year and on weekends.',
+        ],
+      },
+      {
+        title: 'Taste Uonuma Koshihikari rice, milled that very day',
+        body: [
+          'We buy Uonuma Koshihikari rice as brown rice directly from farmers and mill just enough for each day with our own rice mill. Second helpings of freshly cooked rice are free.',
+        ],
+      },
+    ],
     local: {
       heading: 'About Naeba',
       lead: 'A mountain area of Yuzawa, near the border of Niigata and Gunma. Skiing in winter, Fuji Rock in summer and autumn leaves in fall.',
@@ -163,26 +179,6 @@ export const en: Content = {
         text: 'The lobby has a BS TV, manga, and books on wild vegetables and mushrooms. A massage chair (free) and a washing machine (free detergent; please ask our staff) are also available.',
       },
     ],
-    activities: {
-      heading: 'Seasonal pleasures',
-      items: [
-        {
-          name: 'Skiing & snowboarding',
-          text: 'We offer rides to Naeba Ski Resort (New Year, weekends and holidays). Guests who book directly with us also get a discount on lift tickets.',
-          note: 'Winter',
-        },
-        {
-          name: 'Fuji Rock',
-          text: 'Held at Naeba Ski Resort every year from late July to early August. Special rates apply during the festival.',
-          note: 'Summer',
-        },
-        {
-          name: 'Autumn leaves',
-          text: 'Ride the Dragondola through rowan trees and other autumn colors.',
-          note: 'Autumn',
-        },
-      ],
-    },
   },
   plans: {
     note: 'Prices are weekday rates per adult per night (tax included). Rates differ on days before holidays, over the New Year and during Fuji Rock. For children’s rates, see the Guide page.',
@@ -213,12 +209,12 @@ export const en: Content = {
       {
         name: 'Naeba Ski Resort',
         distance: 'Near the inn',
-        text: 'You can see the slopes from our dining room. On New Year’s Eve there is a torchlight descent and winter fireworks.',
+        text: 'You can see the slopes from our dining room. On New Year’s Eve there is a torchlight descent and winter fireworks. We offer rides to the resort over the New Year, on weekends and holidays, and guests who book directly with us get a discount on lift tickets.',
       },
       {
         name: 'Dragondola',
         distance: 'From Naeba Ski Resort',
-        text: 'The gondola between Naeba and Tashiro, for a ride in the sky in summer and autumn.',
+        text: 'The gondola between Naeba and Tashiro, for a ride in the sky in summer and autumn. In autumn it passes through rowan trees and other autumn colors.',
       },
       {
         name: 'Mt. Naeba, Mt. Tairappyo, Mt. Mikuni',

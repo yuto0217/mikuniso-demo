@@ -82,7 +82,10 @@ function PageTabs({ lang, t, className, scrollable = false }: { lang: LangCode; 
   )
 }
 
-/** 右上の言語メニュー（ボタンの名前はどの言語でも「Language」）。選ぶとその言語のページ（/en など）に移動する */
+/**
+ * 右上の言語メニュー（ボタンの名前はどの言語でも「Language」）。選ぶとその言語のページ（/en など）に移動する。
+ * 日本語だけの宿（languages が1つ）では出さない
+ */
 function LanguageSwitcher({ lang, page }: { lang: LangCode; page: PageKind }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -104,6 +107,8 @@ function LanguageSwitcher({ lang, page }: { lang: LangCode; page: PageKind }) {
       document.removeEventListener('keydown', onKey)
     }
   }, [open])
+
+  if (languages.length < 2) return null
 
   return (
     <div ref={ref} className="relative">

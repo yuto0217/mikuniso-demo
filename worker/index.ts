@@ -4,11 +4,14 @@
 import { handleAdmin } from './admin.ts'
 import { createBooking, getAvailability } from './booking.ts'
 import { getImage, getNews, getPlans } from './content.ts'
+import { scopedDb } from './db.ts'
 import { json } from './http.ts'
 import { ensureSchema } from './schema.ts'
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, rawEnv) {
+    // 見本サイトは D1 を共有するため、テーブル名に宿ごとの接頭辞を付けた DB に差し替える（worker/db.ts。DB_PREFIX が空なら何もしない）
+    const env: Env = Object.assign(Object.create(rawEnv), { DB: scopedDb(rawEnv.DB, rawEnv.DB_PREFIX) })
     const url = new URL(request.url)
     try {
       await ensureSchema(env.DB)

@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { formatYen } from '../booking/client'
 import { contentLimits, type Plan } from '../booking/content'
-import { roomTypes, type RoomType } from '../booking/rules'
+import { defaultRoomType, roomLabels, roomTypes, type RoomType } from '../booking/rules'
 import { LocalizedField } from './LocalizedField'
 import { api, buttonPrimary, buttonSecondary, errorMessage, inputClass } from './shared'
 
 /** 管理画面「プラン・料金」：プランの追加・編集・表示／非表示（削除はしない） */
 
-const roomLabel: Record<RoomType, string> = { washitsu: '和室' }
+const roomLabel = roomLabels
 
 type Draft = Omit<Plan, 'id'> & { id: string | null }
 
@@ -33,7 +33,7 @@ export function PlansAdmin({ onUnauthorized }: { onUnauthorized: () => void }) {
     setMessage('')
     setDraft({
       id: null,
-      room: 'washitsu',
+      room: defaultRoomType,
       price: 20000,
       name: { ja: '' },
       desc: { ja: '' },

@@ -177,8 +177,10 @@ export function Phrases({ text }: { text: string }) {
     const afterNumber = /[0-9０-９]/.test(last)
     // 「ファミリー風呂」「ロフト付き」のように、カタカナの後の短い漢字の語では切らない
     const shortHanAfterKana = /[\p{Script=Katakana}ー]/u.test(last) && /\p{Script=Han}/u.test(first) && segment.length <= 2
+    // 「お子さま連れ」「楽しみ方」「盛り付け」「お召し上がり」のように、かなの後に続く語の一部（連れ・方・付け・上がり など）では切らない
+    const suffixAfterKana = /[\p{Script=Hiragana}\p{Script=Katakana}ー]/u.test(last) && /^(連れ|付き|付け|向け|込|方|様|上が|直し|続き|変わ|着い|継)/u.test(segment)
     const canBreak =
-      prev !== undefined && (/[、。」』）]/.test(last) ? !/^[、。」』）]/.test(segment) : startsWord && !sameScript && !shortAfterDot && !afterNumber && !shortHanAfterKana && !/[「『（おご]/.test(last))
+      prev !== undefined && (/[、。」』）]/.test(last) ? !/^[、。」』）]/.test(segment) : startsWord && !sameScript && !shortAfterDot && !afterNumber && !shortHanAfterKana && !suffixAfterKana && !/[「『（おご]/.test(last))
     if (prev === undefined || canBreak) chunks.push(segment)
     else chunks[chunks.length - 1] = prev + segment
   }

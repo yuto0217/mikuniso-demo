@@ -305,6 +305,23 @@ export const en: Content = {
     online: 'Check availability online',
     onlineNote: 'This is a sample site. Bookings made here are not sent to the inn.',
   },
+  variants: {
+    a: {
+      hero: ['Gaze at the Naeba mountains,', 'savor fresh-cooked rice.'],
+      concept: 'A family-run minshuku next to Naeba Ski Resort. We serve Uonuma Koshihikari rice, polished at the inn each day and cooked fresh, and help you enjoy Naeba in every season.',
+      points: [
+        { title: 'Rice polished each day', body: 'We buy Uonuma Koshihikari as brown rice from farmers and polish only what we need each day. Refills are free.' },
+        { title: 'Dining room with a slope view', body: 'From the big windows you can see Naeba Ski Resort and Mt. Naeba.' },
+        { title: 'A family inn in its 63rd year', body: 'Built by our late parents and carried on by the family.' },
+      ],
+    },
+    b: {
+      hero: 'An inn in Naeba',
+      intro:
+        'In Yuzawa, Niigata, next to Naeba Ski Resort, is a family-run minshuku. From the dining room windows you can see the slopes and Mt. Naeba. In the evening, Uonuma Koshihikari rice polished that day is served freshly cooked.',
+      closing: 'Relax as if you had come home.',
+    },
+  },
   news: {
     heading: 'News',
     lead: 'News and seasonal notes from the inn.',

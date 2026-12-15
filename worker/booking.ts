@@ -1,6 +1,6 @@
 /**
  * お客様向けの API
- *   GET  /api/availability?room=washitsu&from=YYYY-MM-DD&to=YYYY-MM-DD  … 日ごとの残り部屋数
+ *   GET  /api/availability?room=western&from=YYYY-MM-DD&to=YYYY-MM-DD  … 日ごとの残り部屋数
  *   POST /api/bookings                                                … 予約の申し込み
  */
 import {

@@ -27,6 +27,7 @@ npm run cf-typegen  # wrangler.jsonc のバインディングから worker-confi
   - `/api/*` は `run_worker_first` で常に Worker が処理する
 - データ：Cloudflare D1（バインディング `DB`）。`wrangler.jsonc` に ID を書かず、初回のデプロイで自動作成する。写真も D1 の `images` テーブルに入れる（R2 はアカウントで有効にする手続きが要るため使わない）
 - 見本サイトが開かれたかの記録（営業用）：画面（`src/visits.ts`）がページを開くたびに `POST /api/visit`（`worker/visits.ts`）へ送り、全見本で共有の D1（`yokohamaya-demo-db`、バインディング `VISITS_DB`）の `site_visits` テーブル（`site` 列で見本を分ける）に記録する。同じ端末の30分ぶりのアクセスごとに Yuto へ通知メール（`SEND_EMAIL`、info@sitecreate-web.com から）。`?me=1` を付けて開いたブラウザは記録しない（`?me=0` で戻す）。`?from=letter` などで入口を記録する。ロボット（JavaScript を動かさないもの、UA にbot などを含むもの、自動操作のブラウザ）は記録しない。本番サイトにするときは `src/visits.ts`・`worker/visits.ts`・`main.tsx` の `trackVisits`・`worker/index.ts` の `/api/visit`・`wrangler.jsonc` の `VISITS_DB` と `send_email` を外す
+- Google アナリティクス（営業用、2026年12月20日〜）：`src/analytics.ts` が全見本で1つの GA4 プロパティ「見本サイト（全宿）」（アカウント a415521729、測定ID `G-QDW4DTM256`。自社サイトとは別）へ送る。宿は `site`（Worker 名）、案は `variant`（/a＝A、/b＝B、ほか＝C）、言語は `lang`、入口は `entry`（`?from=`）。イベントは `page_view`（ページ移動ごと。GA 側の履歴によるページビューは切ってある）・`scroll_depth`（`percent` 25/50/75/100）・`reserve_click`・`phone_click`・`language_switch`。`*.workers.dev` 以外・`?me=1` のブラウザ・自動操作のブラウザでは送らない。本番サイトにするときは `src/analytics.ts` と `main.tsx` の `trackAnalytics` を外す
 - 設定は Cloudflare 公式テンプレート（`npm create cloudflare -- --framework=react`）に準拠。バージョンを上げるときは各公式ドキュメントを確認する
 - リポジトリ名と Worker 名（`wrangler.jsonc` の `name`）は `mikuniso-demo`（ほかの見本とそろえて `-demo` を付けた）。D1 の名前は `mikuniso-demo-db`
 - 本番は GitHub の main に入ったものを Cloudflare Workers Builds が自動でデプロイする
